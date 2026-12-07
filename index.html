@@ -37,10 +37,10 @@
 <div class="container">
 
   <div class="meta">
-    <p><strong>Ultimo aggiornamento:</strong> 26 aprile 2026</p>
-    <p><strong>Versione app:</strong> 1.0.0</p>
+    <p><strong>Ultimo aggiornamento:</strong> 7 dicembre 2026</p>
+    <p><strong>Versione app:</strong> 3.0.3</p>
     <p><strong>Sviluppatore:</strong> Brian Luis Ramirez Gavancho</p>
-    <p><strong>Bundle ID:</strong> com.Brian-Luis.MedPocket</p>
+    <p><strong>Bundle ID:</strong> Brian-Luis.MedPocket</p>
   </div>
 
   <h2>1. Introduzione</h2>
@@ -73,13 +73,13 @@
   </ul>
 
   <h3>3.2 Dati di salute da Apple HealthKit</h3>
-  <p>Con il tuo esplicito consenso, l'App può leggere dati di salute da Apple HealthKit (battiti cardiaci, saturazione, peso, pressione sanguigna). Questi dati non vengono mai trasmessi a server esterni.</p>
+  <p>Con il tuo esplicito consenso, l'App può leggere dati di salute da Apple HealthKit (ad esempio battiti cardiaci, saturazione, peso, pressione sanguigna, glicemia e temperatura). I dati HealthKit vengono importati nel profilo scelto. Se attivi volontariamente una funzione AI che analizza tali valori, i dati necessari all'analisi possono essere inviati ad Anthropic, come descritto nella sezione 5.</p>
 
   <h3>3.3 Dati NON raccolti</h3>
   <ul>
     <li>Non raccogliamo dati di utilizzo o analytics</li>
     <li>Non raccogliamo dati pubblicitari</li>
-    <li>Non raccogliamo la posizione geografica</li>
+    <li>La posizione può essere utilizzata temporaneamente, con il tuo permesso, per cercare strutture sanitarie vicine. MedPocket non la salva nel profilo né la usa per pubblicità o tracciamento.</li>
     <li>Non creiamo profili utente su server esterni</li>
   </ul>
 
@@ -87,7 +87,7 @@
   <p>Tutti i dati inseriti in MedPocket sono conservati:</p>
   <ul>
     <li><strong>Localmente sul dispositivo</strong> — tramite SwiftData/CoreData di Apple</li>
-    <li><strong>Su iCloud</strong> — se l'utente ha attivato la sincronizzazione iCloud (opzionale). I dati su iCloud sono cifrati da Apple con crittografia end-to-end</li>
+    <li><strong>Su iCloud/CloudKit</strong> — nella versione attuale, quando la sincronizzazione iCloud è disponibile. I dati di app di terze parti sono cifrati in transito e sui server Apple; la protezione end-to-end dipende dalle impostazioni iCloud dell'utente, inclusa Protezione avanzata dei dati.</li>
   </ul>
   <p>Lo Sviluppatore <strong>non ha accesso</strong> ai dati degli utenti in nessun momento. I dati non vengono mai trasmessi a server dello Sviluppatore.</p>
 
@@ -97,7 +97,7 @@
     <li>Il testo del referto o i valori vengono inviati ad Anthropic per l'elaborazione</li>
     <li>Anthropic tratta i dati secondo la propria <a href="https://www.anthropic.com/privacy" target="_blank">Privacy Policy</a></li>
     <li>L'utilizzo di queste funzionalità è completamente opzionale</li>
-    <li>La tua API key personale è conservata solo sul dispositivo</li>
+    <li>L'utente non deve fornire una propria chiave API. L'accesso al servizio AI è gestito dall'app secondo la configurazione del servizio disponibile.</li>
   </ul>
 
   <h2>6. Base Giuridica del Trattamento</h2>
@@ -111,7 +111,7 @@
   <h2>7. Condivisione con Terze Parti</h2>
   <p>MedPocket <strong>non vende, affitta o condivide</strong> i tuoi dati personali con terze parti, ad eccezione di:</p>
   <ul>
-    <li><strong>Apple Inc.</strong> — per la sincronizzazione iCloud e Apple HealthKit (se attivati dall'utente)</li>
+    <li><strong>Apple Inc.</strong> — per Apple HealthKit e, nella versione attuale, per la sincronizzazione iCloud/CloudKit quando disponibile</li>
     <li><strong>Anthropic PBC</strong> — solo per le funzionalità AI opzionali, quando esplicitamente utilizzate</li>
   </ul>
 
@@ -131,8 +131,7 @@
   <p>Adottiamo le seguenti misure di sicurezza:</p>
   <ul>
     <li>Tutti i dati locali sono protetti dal sistema di sicurezza iOS (Secure Enclave, Data Protection)</li>
-    <li>I dati su iCloud sono cifrati con crittografia end-to-end da Apple</li>
-    <li>Opzione Face ID / Touch ID per bloccare l'accesso all'App</li>
+    <li>I dati trasmessi a iCloud/CloudKit sono protetti secondo i meccanismi di sicurezza iCloud e le impostazioni di protezione dati dell'Apple Account dell'utente</li>
     <li>Nessun dato viene trasmesso in chiaro</li>
   </ul>
 
@@ -140,7 +139,7 @@
   <p>MedPocket non è destinata a minori di 13 anni. Tuttavia, un adulto può inserire dati sanitari di minori all'interno dei profili familiari, sotto la propria responsabilità genitoriale.</p>
 
   <h2>11. Conservazione dei Dati</h2>
-  <p>I dati sono conservati sul dispositivo dell'utente fino a quando l'utente non li elimina o disinstalla l'App. Non esiste un periodo di conservazione imposto dallo Sviluppatore.</p>
+  <p>I dati locali restano sul dispositivo fino a quando l'utente li elimina o rimuove l'App. I dati eventualmente sincronizzati tramite iCloud/CloudKit seguono anche le impostazioni e i tempi di conservazione dell'Apple Account e vengono rimossi quando l'utente elimina i dati sincronizzati. Lo Sviluppatore non impone un periodo di conservazione aggiuntivo.</p>
 
   <h2>12. Modifiche alla Privacy Policy</h2>
   <p>Potremmo aggiornare questa Privacy Policy periodicamente. Ti notificheremo eventuali modifiche significative tramite un avviso nell'App. L'uso continuato dell'App dopo le modifiche costituisce accettazione della nuova Policy.</p>
@@ -159,7 +158,7 @@
 
 <footer>
   <p>© 2026 MedPocket — Brian Luis Ramirez Gavancho. Tutti i diritti riservati.</p>
-  <p style="margin-top: 4px;">Conforme al GDPR (Reg. UE 2016/679) e al D.Lgs. 196/2003</p>
+  <p style="margin-top: 4px;">Informativa privacy per MedPocket</p>
 </footer>
 
 </body>
